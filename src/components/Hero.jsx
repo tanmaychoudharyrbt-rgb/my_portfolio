@@ -12,10 +12,10 @@ export default function Hero() {
     >
       {/* Outer Card Frame */}
       <div
-        className="w-full max-w-[1440px] h-[92vh] min-h-[640px] max-h-[960px] bg-[#F4F4F2] border-[2.5px] sm:border-[3.5px] border-[#111111] rounded-[24px] sm:rounded-[32px] md:rounded-[40px] hero-frame relative flex flex-col justify-between overflow-hidden shadow-2xl"
+        className="w-full max-w-[1440px] h-[92vh] min-h-[680px] max-h-[960px] bg-[#F4F4F2] border-[2.5px] sm:border-[3.5px] border-[#111111] rounded-[24px] sm:rounded-[32px] md:rounded-[40px] hero-frame relative flex flex-col justify-between overflow-hidden shadow-2xl"
       >
         {/* Top Minimal Navigation Bar */}
-        <header className="w-full px-5 sm:px-8 md:px-10 py-5 sm:py-6 flex items-center justify-between z-20">
+        <header className="w-full px-5 sm:px-8 md:px-10 py-4 sm:py-5 flex items-center justify-between z-30 shrink-0">
           {/* Left copyright / identity */}
           <div className="flex items-center gap-2">
             <span className="text-xs sm:text-sm font-semibold tracking-tight text-[#111111] flex items-center gap-2">
@@ -47,52 +47,45 @@ export default function Hero() {
           </nav>
         </header>
 
-        {/* Central Hero Body with Layered Composition */}
-        <div className="relative flex-1 w-full flex items-center justify-center overflow-hidden">
-          {/* Background Typography Layer (Behind Portrait) */}
-          <div className="absolute inset-0 flex items-center justify-center pointer-events-none z-0">
-            <div className="w-full px-4 sm:px-6 text-center select-none">
-              <h1 className="text-5xl xs:text-6xl sm:text-[12vw] md:text-[11.5vw] lg:text-[10vw] font-black tracking-[-0.05em] leading-[0.88] text-[#111111] uppercase sm:whitespace-nowrap">
-                <span className="block sm:inline">Tanmay</span>{' '}
-                <span className="block sm:inline">Choudhary</span>
-              </h1>
-            </div>
+        {/* Central Hero Body: TANMAY on Line 1, Clear Portrait Center, CHOUDHARY on Line 2 */}
+        <div className="relative flex-1 w-full flex flex-col items-center justify-center py-1 sm:py-2 px-2 z-10">
+          {/* Line 1: TANMAY (Top Centered) */}
+          <div className="w-full text-center z-20 pointer-events-none shrink-0">
+            <h1 className="text-4xl xs:text-5xl sm:text-6xl md:text-7xl lg:text-[6.2vw] xl:text-[6.8vw] font-black tracking-[-0.04em] leading-none text-[#111111] uppercase text-center">
+              TANMAY
+            </h1>
           </div>
 
-          {/* Central Portrait Container */}
-          <div className="relative z-10 h-[80%] sm:h-[88%] md:h-[92%] max-h-[680px] aspect-[3/4] flex items-end justify-center pointer-events-none">
+          {/* Central Portrait Container (Bright, Clear, High-Fidelity) */}
+          <div className="relative z-10 w-full max-h-[340px] sm:max-h-[380px] md:max-h-[420px] lg:max-h-[440px] flex items-center justify-center -my-2 sm:-my-3 md:-my-4 pointer-events-none">
             {!imgError ? (
               <img
-                src="/images/tanmay-portrait-editorial.jpg"
+                src="/images/tanmay-portrait-bright.jpg"
                 alt="Tanmay Choudhary Portrait"
                 onError={() => setImgError(true)}
-                className="h-full w-auto object-contain object-bottom filter grayscale contrast-125 brightness-95 drop-shadow-2xl"
+                className="h-full max-h-[340px] sm:max-h-[380px] md:max-h-[420px] lg:max-h-[440px] w-auto max-w-[80vw] sm:max-w-none object-contain object-center drop-shadow-xl rounded-2xl border border-black/10"
               />
             ) : (
-              /* Fallback Placeholder as requested by user */
-              <div className="h-full w-full bg-neutral-200 border-2 border-dashed border-neutral-400 rounded-2xl flex flex-col items-center justify-center p-6 text-center text-neutral-600">
+              /* Fallback Placeholder */
+              <div className="h-full w-full max-w-sm bg-neutral-200 border-2 border-dashed border-neutral-400 rounded-2xl flex flex-col items-center justify-center p-6 text-center text-neutral-600">
                 <p className="font-mono text-sm uppercase tracking-wider font-bold">Portrait Placeholder</p>
-                <p className="text-xs mt-2">Place image at: public/images/tanmay-portrait-editorial.jpg</p>
+                <p className="text-xs mt-2">Place image at: public/images/tanmay-portrait-bright.jpg</p>
               </div>
             )}
           </div>
 
-          {/* Foreground Difference Blend Typography Layer (Layered Over Portrait) */}
-          {/* This creates the exact graphic inversion seen in the reference screenshot over the subject */}
-          <div className="absolute inset-0 flex items-center justify-center pointer-events-none z-20 mix-blend-difference">
-            <div className="w-full px-4 sm:px-6 text-center select-none">
-              <h1 className="text-5xl xs:text-6xl sm:text-[12vw] md:text-[11.5vw] lg:text-[10vw] font-black tracking-[-0.05em] leading-[0.88] text-white uppercase sm:whitespace-nowrap opacity-90 sm:opacity-95">
-                <span className="block sm:inline">Tanmay</span>{' '}
-                <span className="block sm:inline">Choudhary</span>
-              </h1>
-            </div>
+          {/* Line 2: CHOUDHARY (Bottom Centered) */}
+          <div className="w-full text-center z-20 pointer-events-none shrink-0">
+            <h2 className="text-4xl xs:text-5xl sm:text-6xl md:text-7xl lg:text-[6.2vw] xl:text-[6.8vw] font-black tracking-[-0.04em] leading-none text-[#111111] uppercase text-center">
+              CHOUDHARY
+            </h2>
           </div>
         </div>
 
         {/* Bottom Hero Bar: Social Icons Left, Professional Title Right */}
-        <footer className="w-full px-5 sm:px-8 md:px-10 py-5 sm:py-7 flex items-end justify-between z-20">
+        <footer className="w-full px-5 sm:px-8 md:px-10 py-4 sm:py-5 flex items-end justify-between z-30 shrink-0">
           {/* Left: Vertically aligned social links */}
-          <div className="flex flex-col gap-3.5 sm:gap-4 text-[#111111]">
+          <div className="flex flex-col gap-3 sm:gap-3.5 text-[#111111]">
             <a
               href="https://github.com/tanmaychoudharyrbt-rgb"
               target="_blank"
@@ -134,10 +127,10 @@ export default function Hero() {
 
           {/* Right: Two-line professional title */}
           <div className="text-right">
-            <p className="text-sm sm:text-lg md:text-2xl lg:text-3xl font-extrabold tracking-tight text-[#111111] leading-none uppercase">
+            <p className="text-sm sm:text-lg md:text-xl lg:text-2xl font-extrabold tracking-tight text-[#111111] leading-none uppercase">
               Computer Science Student
             </p>
-            <p className="text-sm sm:text-lg md:text-2xl lg:text-3xl font-extrabold tracking-tight text-[#111111] leading-none uppercase mt-1 sm:mt-1.5">
+            <p className="text-sm sm:text-lg md:text-xl lg:text-2xl font-extrabold tracking-tight text-[#111111] leading-none uppercase mt-1 sm:mt-1.5">
               Developer & Problem Solver
             </p>
           </div>
